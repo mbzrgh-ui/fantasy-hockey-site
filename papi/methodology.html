@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology</title><style>body{font:15px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:20px;color:#0b0b0b;background:#fcfcfb}
+@media(prefers-color-scheme:dark){body{color:#f0efec;background:#1a1a19}a{color:#3987e5}}h2{margin-top:28px}</style></head><body>
+<p><a href="index.html">← Back</a></p><h1>Methodology: PAPI League</h1>
+<h2>Scoring</h2><p>Head-to-head points: G +6, A +4, PPP +2, SHP +2, SOG +0.9, HIT +0.5, BLK +1, W +4, GA -3, SV +0.6, SHO +5. The higher weekly total wins the week. Standings count wins (ties half), with points for as the tiebreak.</p>
+<h2>Player rates</h2>
+<p>Skater per-game rate = w × actual NHL rate + (1 − w) × Left Wing Lock rest-of-season rate, where w = min(cap, GP / (GP + k)): SOG k=10 (cap 70%), HIT k=8 (75%), BLK k=8 (75%), A k=25 (50%), PPP k=30 (50%), SHP k=40 (40%).
+Goals = blended shots × blended shooting %, where shooting % = (goals + 250 × projected sh%) / (shots + 250).</p>
+<p>Goalies: save % blends actual and projected by shots faced (k = 2,000, capped at 50%). Win rate and shots per start blend by starts. Start share blends LWL's projected starts with actual starts and is normalised within each NHL team.
+Shutouts come out of the simulation: a start with no goals against. Points per start = 4 × win% + 0.6 × saves − 3 × goals against + 5 × shutout%.</p>
+<h2>Simulation</h2>
+<p>Every remaining NHL game is simulated. Each simulated season draws a talent multiplier per skater (offence and physical separately), a scoring environment per team-game shared by every skater in it,
+one starting goalie per team-game (so two fantasy goalies from the same club never both start), and Poisson game stats. Lineups are set daily from each roster, filling C/LW/RW/D/Util and two G slots with the best
+available players by expected points. Your goalies count whenever they get the net (two a night at most). Other managers start their two best goalies with a game. Nobody is forced to stream: there are no ratio stats, so the 3-start minimum costs nothing.</p>
+<p>This week's Yahoo totals are locked in; only the remaining days are simulated. The top 6 make the playoffs (weeks 24–26), seeds 1 and 2 skip round 1, and the field is reseeded each round with ties going to the higher seed.</p>
+<h2>Decisions</h2>
+<p>Your team is simulated from per-game draws seeded per player, and every roster option faces the identical simulated seasons (common random numbers), so small differences are real.
+This week's lineup is chosen by scoring every legal lineup of the skaters who play each day by your chance to win the week, with expected points as the tiebreak.
+Season pickups are screened from the best unrostered players by expected points × games left, each paired with the drop that costs you least, and recommended when title odds rise at least 0.5 pts and by more than two standard errors.
+Streams are free agents whose games fill your open slots this week, kept until Monday, stacked up to the adds you have left (4 a week, no season cap). Waiver claims and fresh drops work as in McDave: a claim must beat the best free agent for the same spot by the cost of falling to the bottom of the rolling waiver order.</p>
+<h2>Known limits</h2>
+<ul><li>Other managers' future pickups, streams and trades aren't modelled; their rosters stay as they are, apart from IR returns.</li>
+<li>Your future streams aren't counted in the season odds, so every option is compared without them.</li>
+<li>Waiver priority uses the league's recent claim pace, spread evenly across teams.</li>
+<li>Adds made this week are read from Yahoo's recent transactions, which list the last 40 league moves.</li>
+<li>Odds aren't yet calibrated. The track record section scores each week's predictions as results come in.</li></ul>
+</body></html>

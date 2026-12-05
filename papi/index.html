@@ -1,0 +1,280 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEAFS CUCK GIMP · Week 10</title><meta name="fh-gen" content="2026-12-05T08:17-05:00">
+<style>
+.viz-root{color-scheme:light;--surface-1:#fcfcfb;--surface-2:#f2f1ee;--line:#e2e0da;--text-primary:#0b0b0b;--text-secondary:#52514e;--muted:#7a7873;
+--series-1:#2a78d6;--series-2:#eb6834;--good:#0ca30c;--critical:#d03b3b;--warning:#b77d00;--accent:#2a78d6;
+--c1:#2a78d6;--c2:#eb6834;--c3:#1baf7a;--c4:#eda100;--c5:#e87ba4;--c6:#008300;--grid:#e1e0d9;--axis:#c3c2b7;
+--band-won:#0b7d0b;--band-won-ink:#fff;--band-lean:#c6e9c3;--band-lean-ink:#005a00;--band-swing:#fab219;--band-trail:#f6cfcf;--band-trail-ink:#8f1f1f;--band-lost:#d03b3b}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--surface-1:#1a1a19;--surface-2:#242422;--line:#383835;--text-primary:#f0efec;--text-secondary:#c3c2b7;--muted:#9a988f;
+--series-1:#3987e5;--series-2:#d95926;--accent:#3987e5;--warning:#fab219;
+--c1:#3987e5;--c2:#d95926;--c3:#199e70;--c4:#c98500;--c5:#d55181;--c6:#0ca30c;--grid:#2c2c2a;--axis:#383835;
+--band-won:#0ca30c;--band-won-ink:#0b0b0b;--band-lean:#1f4a1f;--band-lean-ink:#9be39b;--band-trail:#5a2626;--band-trail-ink:#f2b0b0}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--surface-1)}
+.viz-root{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--text-primary);background:var(--surface-1);max-width:880px;margin:0 auto;padding:16px 16px 48px}
+header{padding:8px 0 4px}.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:26px;margin:2px 0 4px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 8px;color:var(--text-secondary)}
+.stamp{margin:0 0 12px;color:var(--text-secondary);font-size:13px}.stale{background:#fab21922;border-left:3px solid #fab219;padding:8px 10px;font-size:13px}
+section{border-top:1px solid var(--line);padding:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpis.small{grid-template-columns:repeat(2,1fr)}@media(min-width:620px){.kpis.small{grid-template-columns:repeat(4,1fr)}}
+.kpis div{background:var(--surface-2);border-radius:10px;padding:10px 12px}.kpis span{display:block;font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpis small{color:var(--text-secondary)}
+.actions{margin:0;padding-left:20px}.actions li{margin:0 0 10px}.actions b{display:inline-block;min-width:74px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:12px;color:var(--muted);font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+small{color:var(--muted);font-size:12px}.scroll{overflow-x:auto}.note{font-size:12.5px;color:var(--text-secondary)}.lede{margin-top:0}
+.tag{display:inline-block;font-size:11px;line-height:1.2;padding:3px 6px;border-radius:999px;font-weight:600;text-align:center;min-width:44px}
+.tag.won{background:var(--band-won);color:var(--band-won-ink)}.tag.lean{background:var(--band-lean);color:var(--band-lean-ink)}
+.tag.swing{background:var(--band-swing);color:#0b0b0b}.tag.trail{background:var(--band-trail);color:var(--band-trail-ink)}.tag.lost{background:var(--band-lost);color:#fff}
+.mu{min-width:520px}.mu thead th{text-align:right}.mu th:first-child{position:sticky;left:0;background:var(--surface-1);z-index:1;text-align:left}
+.mu td,.mu th{padding:6px 4px}.mu tr.sub td,.mu tr.sub th{font-size:12.5px;color:var(--text-secondary);border-bottom:0;padding-top:4px;padding-bottom:4px}
+.mu tr.sub:last-child td{text-align:center}.mu tr.sub:last-child td,.mu tr.sub:last-child th{border-bottom:1px solid var(--line);padding-bottom:8px}
+.mu tr.you td b{font-size:15px}.mu td.b-won{background:color-mix(in srgb,var(--band-won) 26%,transparent)}.mu td.b-lean{background:color-mix(in srgb,var(--band-won) 11%,transparent)}
+.mu td.b-swing{background:color-mix(in srgb,var(--band-swing) 34%,transparent)}.mu td.b-trail{background:color-mix(in srgb,var(--band-lost) 11%,transparent)}.mu td.b-lost{background:color-mix(in srgb,var(--band-lost) 24%,transparent)}
+.mu tr.you td{border-left:2px solid var(--surface-1)}.mu tr.you td small{color:var(--text-secondary)}
+@media(max-width:560px){.mu{min-width:0;table-layout:fixed;font-size:12px}.mu th:first-child{width:46px;padding-right:4px}.mu td,.mu th{padding:5px 0}.mu td.num,.mu thead th.num{text-align:center}
+.mu tr.you td b,.mu td b{font-size:12px}.mu small{font-size:10px}.mu .tag{font-size:9.5px;min-width:0;padding:2px 3px;white-space:normal}
+.mu tr.sub td,.mu tr.sub th{font-size:10.5px;padding-left:0;padding-right:0}.mu tr.sub:last-child td{padding:4px 1px 8px}.mu thead th{font-size:11px}}
+.summary{padding:0 0 18px}.summary .changed{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:720px){.grid2{grid-template-columns:1fr 1.4fr}}
+.lineup{list-style:none;margin:0;padding:0}.lineup li{padding:5px 0;border-bottom:1px solid var(--line)}.lineup b{display:inline-block;width:30px;color:var(--muted);font-size:12px}
+.lineup .muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:720px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface-2);border-radius:12px;padding:12px}.addhead{display:flex;gap:10px;align-items:flex-start}
+.plus{font-size:20px;font-weight:700;color:var(--good);line-height:1}.card dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:10px 0 0}
+.card dt{font-size:11.5px;color:var(--muted)}.card dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+details{margin-top:10px}summary{cursor:pointer;color:var(--accent)}
+tr.me td,tr.me th{background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:600}
+table.lg tr[class-line=" cut"] td{border-bottom:2px dashed var(--muted)}
+.prof th,.prof td{padding:7px 4px}.impact{display:inline-flex;gap:3px;vertical-align:middle;cursor:help}.impact i{width:10px;height:10px;border-radius:2px;background:var(--surface-2);border:1px solid var(--line)}
+.impact i.on{background:var(--accent);border-color:var(--accent)}b.ok{color:var(--good)}.nw{white-space:nowrap}.tnum{font-variant-numeric:tabular-nums}
+.verdict{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;padding:8px 10px;border-radius:8px;border-left:4px solid}
+.verdict b{font-size:20px;letter-spacing:.04em}.verdict small{color:var(--text-secondary)}
+.verdict.yes{border-color:var(--band-won);background:color-mix(in srgb,var(--band-won) 12%,transparent)}.verdict.yes b{color:var(--band-won)}
+.verdict.no{border-color:var(--band-lost);background:color-mix(in srgb,var(--band-lost) 12%,transparent)}.verdict.no b{color:var(--band-lost)}
+.chips{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 6px;font-size:12.5px;color:var(--text-secondary)}
+.chips .grp{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.chips button{font:inherit;font-size:12.5px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;min-height:28px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text-primary);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--surface-2);border-color:var(--text-secondary);font-weight:600}
+.chips svg{display:block}#ranks{position:relative}#ranks svg text{font-variant-numeric:tabular-nums}
+.tip .row{display:flex;align-items:center;gap:6px}.tip .row b{min-width:18px;text-align:right}.tip .grid{display:grid;grid-template-columns:auto auto;gap:1px 14px;margin-top:3px}
+.tip .mv{margin-top:4px;color:var(--text-secondary);white-space:normal;max-width:220px}
+.moves{font-size:13px;padding-left:18px;margin:8px 0 0}.rk th,.rk td{padding:6px 4px}
+.starts tr.tot th,.starts tr.tot td{font-weight:650;border-top:2px solid var(--line)}
+.fill{padding-left:18px;margin:0}tbody th{white-space:nowrap}.fill li{margin-bottom:6px}
+td.hi{font-weight:700;color:var(--accent)}td.lo{color:var(--muted)}details.po{margin-top:14px}.trades{grid-template-columns:1fr}@media(min-width:720px){.trades{grid-template-columns:1fr 1fr}}
+.warn{color:var(--critical);font-size:13px;font-weight:600}.flags{font-size:12.5px;color:var(--text-secondary);padding-left:18px;margin:8px 0 0}
+figure{margin:12px 0}figcaption{font-size:13px;color:var(--text-secondary);margin-bottom:4px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px #0002;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--text-secondary);margin-bottom:4px}.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+a{color:var(--accent)}
+.titlerow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#refresh{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer;min-height:36px}
+#refresh:disabled{opacity:.5;cursor:default}
+.rf{background:var(--surface-2);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:13.5px}.rf p{margin:0 0 8px}.rf p:last-child{margin:0}
+.rf input{font:inherit;width:100%;max-width:420px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary);margin:0 0 8px}
+.rf button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.changed{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);padding:8px 12px;margin:0 0 12px;font-size:13.5px;border-radius:0 8px 8px 0}
+.changed ul{margin:6px 0 0;padding-left:18px}.changed li{margin-bottom:4px}.changed.same{color:var(--text-secondary)}
+.actions .mv{display:block;font-size:12.5px;color:var(--text-secondary);margin-top:2px}
+details.opts h3{margin-top:12px}
+.toprow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.switch{font-size:13px;white-space:nowrap;text-decoration:none}
+
+.mu.pts{min-width:620px}.mu.pts thead th small{font-weight:400}.mu.pts .tot{border-right:2px solid var(--line)}
+.prof tr.tot th,.prof tr.tot td{border-top:2px solid var(--line);font-weight:650}
+@media(max-width:560px){.mu.pts{min-width:560px;table-layout:auto}}
+</style></head><body><div class="viz-root">
+<header><div class="toprow"><div class="eyebrow">PAPI League · Week 10 · Sat Dec 5</div><a class="switch" href="../">McDave Sweepstakes →</a></div>
+<div class="titlerow"><h1>LEAFS CUCK GIMP</h1><button id="refresh" type="button" aria-label="Refresh odds and advice">Refresh</button></div>
+<p class="stamp">Yahoo as of <b>Sat Dec 5, 2026 · 8:14 AM ET</b> · model run <b>Sat Dec 5, 2026 · 8:17 AM ET</b></p>
+<div id="rf" class="rf" hidden></div></header>
+
+<section><h2>This week vs Back 2 Oskar</h2>
+<p class="lede">Projected <b>367 to 319</b>: 93% to win the week. Likely range for you 338–396, for them 290–349. Yahoo projects 346 to 329.</p>
+<div class='scroll'><table class='mu pts'><thead><tr><th><small>proj<br>now</small></th><th class='num tot'>Pts</th><th class='num'>G<br><small>+6</small></th><th class='num'>A<br><small>+4</small></th><th class='num'>PPP<br><small>+2</small></th><th class='num'>SHP<br><small>+2</small></th><th class='num'>SOG<br><small>+0.9</small></th><th class='num'>HIT<br><small>+0.5</small></th><th class='num'>BLK<br><small>+1</small></th><th class='num'>W<br><small>+4</small></th><th class='num'>GA<br><small>-3</small></th><th class='num'>SV<br><small>+0.6</small></th><th class='num'>SHO<br><small>+5</small></th></tr></thead><tbody><tr class='you'><th>You</th><td class='num tot b-won'><b>367</b><br><small>232.5</small></td><td class='num'><b>14.4</b><br><small>10</small></td><td class='num'><b>18.6</b><br><small>11</small></td><td class='num'><b>9.2</b><br><small>5</small></td><td class='num'><b>0.2</b><br><small>0</small></td><td class='num'><b>85</b><br><small>53</small></td><td class='num'><b>45</b><br><small>30</small></td><td class='num'><b>39</b><br><small>27</small></td><td class='num'><b>2.1</b><br><small>1</small></td><td class='num'><b>11.3</b><br><small>6</small></td><td class='num'><b>114</b><br><small>63</small></td><td class='num'><b>1.2</b><br><small>1</small></td></tr><tr><th>Opp</th><td class='num tot'><b>319</b><br><small>180.8</small></td><td class='num'><b>11.0</b><br><small>5</small></td><td class='num'><b>19.6</b><br><small>12</small></td><td class='num'><b>10.7</b><br><small>6</small></td><td class='num'><b>0.2</b><br><small>0</small></td><td class='num'><b>102</b><br><small>62</small></td><td class='num'><b>27</b><br><small>14</small></td><td class='num'><b>33</b><br><small>22</small></td><td class='num'><b>0.5</b><br><small>0</small></td><td class='num'><b>16.9</b><br><small>14</small></td><td class='num'><b>105</b><br><small>80</small></td><td class='num'><b>0.1</b><br><small>0</small></td></tr><tr class='sub'><th>Pts edge</th><td class='num tot'>+48</td><td class='num b-won'>+20</td><td class='num b-trail'>-4</td><td class='num b-trail'>-3</td><td class='num b-swing'>+0</td><td class='num b-lost'>-16</td><td class='num b-won'>+9</td><td class='num b-lean'>+6</td><td class='num b-lean'>+6</td><td class='num b-won'>+17</td><td class='num b-lean'>+5</td><td class='num b-lean'>+6</td></tr></tbody></table></div>
+<p class="note">Big number = projected final count for the week with the recommended lineups (average of the simulations); small number = Yahoo total so far. The small number under each stat is what it's worth in this league. Pts edge = your projected points from that stat minus theirs: green where you gain, red where they do. The Pts column is shaded by your chance to win the week. Scroll sideways for every stat.</p>
+<h3>Starts left this week</h3><div class='scroll'><table class='starts'><thead><tr><th>Day</th><th class='num'>You</th><th class='num'>Back 2 Oskar</th><th>Edge</th></tr></thead><tbody><tr><th>Sat 5</th><td class='num'>12 <small>(2 G)</small></td><td class='num'>9 <small>(0 G)</small></td><td>+3 you</td></tr><tr><th>Sun 6</th><td class='num'>5 <small>(1 G)</small></td><td class='num'>9 <small>(2 G)</small></td><td>+4 them</td></tr><tr class='tot'><th>Total</th><td class='num'>17</td><td class='num'>18</td><td>+1 them</td></tr></tbody></table></div><p class='note'>Players who'll be in a lineup slot with a game, skaters plus goalies in net slots. In a points league every extra start is worth points, so this is the number streams move.</p></section>
+
+<div class="summary">
+<div class="kpis"><div><span>93%</span><small>to win the week · 367–319</small></div><div><span>96%</span><small>playoffs</small></div>
+<div><span>19.9%</span><small>title</small></div></div></div>
+
+<section><h2>Do this</h2><ol class="actions"><li><b>Matchup</b> Projected 367 to 319 vs Back 2 Oskar: 93% to win the week. You lead 232.5 to 180.8 so far.</li><li><b>Lineup</b> Start Juraj Slafkovský, sit Kent Johnson (+0.8 pts). <span class='mv'>In Yahoo: Juraj Slafkovský BN→RW, Kent Johnson RW→BN.</span></li><li><b>Goalies</b> Start Juuse Saros (Daily Faceoff: Projected) and Pyotr Kochetkov (Daily Faceoff: Projected) tonight. Later this week: Juuse Saros Sun. In this scoring a start averages about +9 pts, so start every goalie who gets the net.</li><li><b>Add</b> Add Sam Malinski (COL D), drop Kent Johnson: title odds +11.4 pts (±0.5), +0.9 fantasy pts a week the rest of the regular season, +15.0 a week in the playoffs, +5.9 pts this week.</li><li><b>Adds</b> 1 of 4 adds used this week; 3 left, 1 in the moves above. No season cap, so unused adds just expire Sunday.</li></ol><details class='opts'><summary>All options tested</summary><h3>Skater lineups today</h3><p class='note'>Win chance this week and expected points for the week, with the rest of the week set as planned.</p><div class='scroll'><table><thead><tr><th>Option</th><th class='num'>Win</th><th class='num'>Week pts</th><th class='num'>vs best</th></tr></thead><tbody><tr><td>Bench Kent Johnson, Will Cuylle, Kevin Fiala</td><td class='num'>93%</td><td class='num'>366.7</td><td class='num'>+0.0</td></tr><tr><td>Bench Morgan Geekie, Kent Johnson, Kevin Fiala</td><td class='num'>93%</td><td class='num'>366.5</td><td class='num'>-0.2</td></tr><tr><td>Bench Kent Johnson, Juraj Slafkovský, Kevin Fiala</td><td class='num'>93%</td><td class='num'>366.2</td><td class='num'>-0.5</td></tr><tr><td>Bench Morgan Geekie, Will Cuylle, Kevin Fiala</td><td class='num'>93%</td><td class='num'>366.1</td><td class='num'>-0.6</td></tr><tr><td>Bench Will Cuylle, Juraj Slafkovský, Kevin Fiala</td><td class='num'>93%</td><td class='num'>365.8</td><td class='num'>-0.9</td></tr><tr><td>Bench Morgan Geekie, Juraj Slafkovský, Kevin Fiala</td><td class='num'>93%</td><td class='num'>365.6</td><td class='num'>-1.1</td></tr><tr><td>Bench Morgan Geekie, Kent Johnson, Will Cuylle</td><td class='num'>93%</td><td class='num'>365.4</td><td class='num'>-1.3</td></tr><tr><td>Bench Clayton Keller, Kent Johnson, Kevin Fiala</td><td class='num'>93%</td><td class='num'>365.2</td><td class='num'>-1.5</td></tr></tbody></table></div><h3>Streams for this week, stacked</h3><div class='scroll'><table><thead><tr><th>Add until Monday</th><th>Drop</th><th>Games</th><th class='num'>Week pts</th><th class='num'>Win pts</th><th class='num'>Title</th></tr></thead><tbody><tr><td>1. Ben Kindel <small>PIT</small></td><td>Kevin Fiala</td><td class='nw'>Sat, Sun</td><td class='num'>+6.2</td><td class='num'>+2</td><td class='num'>-6.2</td></tr><tr><td>2. Mike Matheson <small>MTL</small></td><td>Filip Hronek</td><td class='nw'>Sat, Sun</td><td class='num'>+3.6</td><td class='num'>+1</td><td class='num'>-5.2</td></tr></tbody></table></div><p class='note'>Each row is judged on top of the rows above it, using one more of this week's adds. Win pts = change in your chance to win the week, in percentage points.</p></details></section>
+
+<section><h2>Lineup</h2><div class="grid2"><div><h3>Today, Sat Dec 5</h3><ul class='lineup'><li><b>C</b> Auston Matthews <small>TOR · 10.7 pts/g</small></li><li><b>C</b> Tim Stützle <small>OTT · 8.9 pts/g</small></li><li><b>LW</b> Jake Guentzel <small>TBL · 9.2 pts/g</small></li><li><b>LW</b> Morgan Geekie <small>BOS · 7.2 pts/g</small></li><li><b>RW</b> Clayton Keller <small>UTA · 8.6 pts/g</small></li><li><b>RW</b> Juraj Slafkovský <small>MTL · 7.5 pts/g</small></li><li><b>D</b> Seth Jones <small>FLA · 7.8 pts/g</small></li><li><b>D</b> Charlie McAvoy <small>BOS · 7.1 pts/g</small></li><li><b>D</b> Filip Hronek <small>VAN · 6.9 pts/g</small></li><li><b>Util</b> Sebastian Aho <small>CAR · 9.4 pts/g</small></li><li><b>G</b> Juuse Saros <small>NSH · 9.8 pts/start · Projected</small></li><li><b>G</b> Pyotr Kochetkov <small>CAR · 9.0 pts/start · Projected</small></li><li class='muted'><b>BN</b> Kent Johnson <small>has a game, no slot</small></li><li class='muted'><b>BN</b> Will Cuylle <small>has a game, no slot</small></li><li class='muted'><b>BN</b> Kevin Fiala <small>has a game, no slot</small></li></ul></div>
+<div><h3>Rest of the week</h3><div class="scroll"><table><thead><tr><th>Day</th><th class="num">Skaters</th><th class="num">G</th><th>Open slots</th><th>Benched with a game</th></tr></thead><tbody><tr><th>Sat 5</th><td class='num'>10/11</td><td class='num'>2</td><td>1 D</td><td>Kent Johnson, Will Cuylle, Kevin Fiala</td></tr><tr><th>Sun 6</th><td class='num'>4/11</td><td class='num'>1</td><td>1 LW · 2 RW · 3 D · 1 Util</td><td>—</td></tr></tbody></table></div>
+<p class="note">Each day's lineup is the one that gives you the best chance to win the week (expected points break ties), tested against every legal alternative; later days are rechecked each morning. Util takes any skater. Open slots = lineup spots with no eligible player who has a game that day.</p><h3>Who fills the open slots</h3><ul class='fill'><li><b>Mike Matheson</b> <small>MTL · D · 5.3 pts/g</small> fills 2 open slots (Sat, Sun)</li><li><b>Brady Skjei</b> <small>NSH · D · 4.9 pts/g</small> fills 2 open slots (Sat, Sun)</li><li><b>Kaedan Korczak</b> <small>PIT · D · 4.7 pts/g</small> fills 2 open slots (Sat, Sun)</li><li><b>Dylan Samberg</b> <small>WPG · D · 4.7 pts/g</small> fills 2 open slots (Sat, Sun)</li><li><b>Declan Carlile</b> <small>PIT · D · 4.5 pts/g</small> fills 2 open slots (Sat, Sun)</li><li><b>Mario Ferraro</b> <small>WPG · D · 4.5 pts/g</small> fills 2 open slots (Sat, Sun)</li></ul><h3>Goalies for open net slots</h3><ul class='fill'><li><b>Devon Levi</b> <small>EDM · 8.7 pts/start</small> 1 possible start (Sun), starts about 60% of his team's games</li><li><b>Philipp Grubauer</b> <small>SEA · 8.5 pts/start</small> 1 possible start (Sun), starts about 49% of his team's games</li><li><b>Arturs Silovs</b> <small>PIT · 6.2 pts/start</small> 1 possible start (Sun), starts about 60% of his team's games</li><li><b>Sergei Murashov</b> <small>PIT · 8.2 pts/start</small> 1 possible start (Sun), starts about 40% of his team's games</li></ul><p class='note'>Free agents whose games land on days you have an open slot they can fill, ranked by expected points. You have 3 of 4 adds left this week; the stream advice above picks the best ones and their drops.</p></div></div></section>
+
+<section><h2>Best pickups</h2><div class="cards"><div class="card add"><div class="addhead"><span class="plus">+</span><div><b>Sam Malinski</b> <small>COL · D</small><br>
+<small>drop Kent Johnson</small></div></div>
+<dl><div><dt>Title odds</dt><dd>+11.4 pts <small>±0.5</small></dd></div><div><dt>Fantasy pts / week</dt><dd>+0.9</dd></div>
+<div><dt>Pts this week</dt><dd>+5.9</dd></div><div><dt>Playoff games</dt><dd>11</dd></div></dl>
+<p class='note'>Clears the bar: recommended.</p></div><div class="card add"><div class="addhead"><span class="plus">+</span><div><b>Mason Marchment</b> <small>SJS · LW</small><br>
+<small>drop Kent Johnson</small></div></div>
+<dl><div><dt>Title odds</dt><dd>+7.8 pts <small>±0.5</small></dd></div><div><dt>Fantasy pts / week</dt><dd>-4.7</dd></div>
+<div><dt>Pts this week</dt><dd>+6.2</dd></div><div><dt>Playoff games</dt><dd>11</dd></div></dl>
+<p class='note'>Doesn’t clear the bar (needs a clear title gain without costing this week).</p></div><div class="card add"><div class="addhead"><span class="plus">+</span><div><b>Viktor Arvidsson</b> <small>DET · LW,RW</small><br>
+<small>drop Kent Johnson</small></div></div>
+<dl><div><dt>Title odds</dt><dd>+5.8 pts <small>±0.4</small></dd></div><div><dt>Fantasy pts / week</dt><dd>-1.1</dd></div>
+<div><dt>Pts this week</dt><dd>+0.0</dd></div><div><dt>Playoff games</dt><dd>10</dd></div></dl>
+<p class='note'>Doesn’t clear the bar (needs a clear title gain without costing this week).</p></div></div>
+<details><summary>More options</summary><div class="scroll"><table><thead><tr><th>Add</th><th>Drop</th><th class="num">Title</th><th class="num">Pts / week</th><th class="num">Week pts</th><th class="num">Playoff GP</th></tr></thead><tbody><tr><td>Sam Malinski <small>COL D</small></td><td>Kent Johnson</td><td class='num'>+11.4</td><td class='num'>+0.9</td><td class='num'>+5.9</td><td class='num'>11</td></tr><tr><td>Mason Marchment <small>SJS LW</small></td><td>Kent Johnson</td><td class='num'>+7.8</td><td class='num'>-4.7</td><td class='num'>+6.2</td><td class='num'>11</td></tr><tr><td>Viktor Arvidsson <small>DET LW,RW</small></td><td>Kent Johnson</td><td class='num'>+5.8</td><td class='num'>-1.1</td><td class='num'>+0.0</td><td class='num'>10</td></tr><tr><td>Devon Levi <small>EDM G</small></td><td>Kent Johnson</td><td class='num'>+5.3</td><td class='num'>-3.0</td><td class='num'>+5.2</td><td class='num'>10</td></tr><tr><td>Cam Talbot <small>CBJ G</small></td><td>Kent Johnson</td><td class='num'>+5.2</td><td class='num'>-0.4</td><td class='num'>+3.6</td><td class='num'>9</td></tr><tr><td>T.J. Hughes <small>COL RW</small></td><td>Kent Johnson</td><td class='num'>+4.9</td><td class='num'>-2.0</td><td class='num'>+0.0</td><td class='num'>11</td></tr><tr><td>Michael Brandsegg-Nygård <small>DET RW</small></td><td>Kent Johnson</td><td class='num'>+4.5</td><td class='num'>-2.7</td><td class='num'>+0.0</td><td class='num'>10</td></tr><tr><td>Emmitt Finnie <small>DET C,LW</small></td><td>Kent Johnson</td><td class='num'>+4.5</td><td class='num'>-3.3</td><td class='num'>+0.0</td><td class='num'>10</td></tr><tr><td>Gabriel Landeskog <small>COL LW,RW</small></td><td>Kent Johnson</td><td class='num'>+4.4</td><td class='num'>-2.6</td><td class='num'>–</td><td class='num'>11</td></tr><tr><td>Aliaksei Protas <small>WSH LW,RW</small></td><td>Kent Johnson</td><td class='num'>+4.2</td><td class='num'>-2.3</td><td class='num'>–</td><td class='num'>12</td></tr><tr><td>Boone Jenner <small>WSH C,LW</small></td><td>Kent Johnson</td><td class='num'>+4.1</td><td class='num'>-1.9</td><td class='num'>–</td><td class='num'>12</td></tr><tr><td>Leevi Meriläinen <small>VAN G</small></td><td>Kent Johnson</td><td class='num'>+4.0</td><td class='num'>-4.4</td><td class='num'>–</td><td class='num'>9</td></tr></tbody></table></div></details>
+<p class="note">Every option faces the same 6,000 simulated seasons, so the gaps between options reflect the move, not the luck of the draw. ± is one standard error. The drop shown is the one that costs you least. Adds are capped at 4 a week with no season cap, so a pickup only costs one of this week's adds. It's recommended when title odds rise at least 0.5 pts and by more than two standard errors, and it doesn't cost you this week.</p>
+<h3>On waivers</h3><div class='scroll'><table><thead><tr><th>Player</th><th>Clears</th><th>Drop</th><th>Title</th><th>Best FA</th><th></th></tr></thead><tbody><tr><td>Darcy Kuemper <small>LAK G</small></td><td class='nw'>Sun 6</td><td>Kent Johnson</td><td class='nw'><span class='tnum'>+8.1</span></td><td>+7.8 <small>(Mason Marchment)</small></td><td>Below the bar</td></tr><tr><td>Blake Coleman <small>MIN C,LW</small></td><td class='nw'>Sun 6</td><td>Kent Johnson</td><td class='nw'><span class='tnum'>+6.3</span></td><td>+7.8 <small>(Mason Marchment)</small></td><td>Below the bar</td></tr><tr><td>James Hagens <small>BOS C</small></td><td class='nw'>Sun 6</td><td>Kent Johnson</td><td class='nw'><span class='tnum'>-0.5</span></td><td>+7.8 <small>(Mason Marchment)</small></td><td>Below the bar</td></tr><tr><td>Pavel Zacha <small>BOS C,LW</small></td><td class='nw'>Sun 6</td><td>Kent Johnson</td><td class='nw'><span class='tnum'>-0.6</span></td><td>+7.8 <small>(Mason Marchment)</small></td><td>Below the bar</td></tr></tbody></table></div><p class='note'>Players on waivers can't be added until they clear (dropped day D, claimable D+2), and a successful claim sends you to the bottom of the waiver order. You're <b>#2</b> of 12 now. At the league's pace (about 1.1 claims a week) you'd be about #1 when the playoffs start without a claim, #4 with one; each lost spot costs about 0.25 title pts. A claim is recommended only if it clears the pickup bar and beats the best free agent for the same roster spot by more than that cost.</p></section>
+
+<section><h2>Season outlook</h2>
+<div class="kpis small"><div><span>96%</span><small>playoffs (top 6)</small></div><div><span>28.6%</span><small>1st place</small></div><div><span>19.9%</span><small>title</small></div><div><span>15</span><small>proj. wins (2nd place)</small></div></div>
+<figure class="chart"><figcaption>Your rank in season fantasy points over time</figcaption><div id="ranks"></div></figure>
+<p class="note">Where your season points rank among the 12 teams, by day (1 is best): all points, skater points and goalie points. Season = Yahoo's finished weeks plus this week so far. Tap a line to pick it out. Triangles under the dates mark your adds, drops and trades. Tracked since Sat Dec 5.</p>
+<details><summary>Show as a table</summary><div class="scroll"><table class="rk"><thead><tr><th>Day</th><th class='num'>Total</th><th class='num'>Skaters</th><th class='num'>Goalies</th></tr></thead><tbody><tr><th>Sat Dec 5</th><td class='num'>2</td><td class='num'>3</td><td class='num'>2</td></tr></tbody></table></div></details>
+<h3>Where your points come from</h3><div class="scroll"><table class="prof"><thead><tr><th>Stat</th><th class="num">Count / wk</th><th class="num">Pts / wk</th><th class="num">League avg</th><th class="num">Proj. rank</th><th class="num">Season rank</th><th>Impact</th></tr></thead><tbody><tr><th>G <small>+6</small></th><td class='num'>13.9</td><td class='num'>+83.6</td><td class='num'>+77.7</td><td class='num'>4</td><td class='num'>4</td><td><span class='impact' title='+6.1 title pts from 10% more G (±0.4)' aria-label='+6.1 title pts from 10% more G (±0.4)'><i class='on'></i><i class='on'></i><i class='on'></i><i class='on'></i><i class=''></i></span></td></tr><tr><th>A <small>+4</small></th><td class='num'>23.6</td><td class='num'>+94.3</td><td class='num'>+84.6</td><td class='num'>1</td><td class='num'>5</td><td><span class='impact' title='+6.9 title pts from 10% more A (±0.4)' aria-label='+6.9 title pts from 10% more A (±0.4)'><i class='on'></i><i class='on'></i><i class='on'></i><i class='on'></i><i class='on'></i></span></td></tr><tr><th>PPP <small>+2</small></th><td class='num'>12.8</td><td class='num'>+25.6</td><td class='num'>+22.4</td><td class='num'>1</td><td class='num'>4</td><td><span class='impact' title='+2.3 title pts from 10% more PPP (±0.2)' aria-label='+2.3 title pts from 10% more PPP (±0.2)'><i class='on'></i><i class='on'></i><i class=''></i><i class=''></i><i class=''></i></span></td></tr><tr><th>SHP <small>+2</small></th><td class='num'>0.7</td><td class='num'>+1.4</td><td class='num'>+0.9</td><td class='num'>1</td><td class='num'>1</td><td><span class='impact' title='+0.1 title pts from 10% more SHP (±0.1)' aria-label='+0.1 title pts from 10% more SHP (±0.1)'><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></span></td></tr><tr><th>SOG <small>+0.9</small></th><td class='num'>103.1</td><td class='num'>+92.8</td><td class='num'>+92.1</td><td class='num'>5</td><td class='num'>7</td><td><span class='impact' title='+7.0 title pts from 10% more SOG (±0.4)' aria-label='+7.0 title pts from 10% more SOG (±0.4)'><i class='on'></i><i class='on'></i><i class='on'></i><i class='on'></i><i class='on'></i></span></td></tr><tr><th>HIT <small>+0.5</small></th><td class='num'>52.5</td><td class='num'>+26.3</td><td class='num'>+21.9</td><td class='num'>4</td><td class='num'>4</td><td><span class='impact' title='+2.2 title pts from 10% more HIT (±0.3)' aria-label='+2.2 title pts from 10% more HIT (±0.3)'><i class='on'></i><i class='on'></i><i class=''></i><i class=''></i><i class=''></i></span></td></tr><tr><th>BLK <small>+1</small></th><td class='num'>35.9</td><td class='num'>+35.8</td><td class='num'>+33.2</td><td class='num'>6</td><td class='num'>5</td><td><span class='impact' title='+2.8 title pts from 10% more BLK (±0.3)' aria-label='+2.8 title pts from 10% more BLK (±0.3)'><i class='on'></i><i class='on'></i><i class=''></i><i class=''></i><i class=''></i></span></td></tr><tr><th>W <small>+4</small></th><td class='num'>2.5</td><td class='num'>+10.0</td><td class='num'>+8.9</td><td class='num'>3</td><td class='num'>7</td><td><span class='impact' title='+0.9 title pts from 10% more W (±0.2)' aria-label='+0.9 title pts from 10% more W (±0.2)'><i class='on'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></span></td></tr><tr><th>GA <small>-3</small></th><td class='num'>10.5</td><td class='num'>-31.4</td><td class='num'>-32.0</td><td class='num'>6</td><td class='num'>5</td><td><span class='impact' title='+2.8 title pts from 10% fewer GA (±0.3)' aria-label='+2.8 title pts from 10% fewer GA (±0.3)'><i class='on'></i><i class='on'></i><i class=''></i><i class=''></i><i class=''></i></span></td></tr><tr><th>SV <small>+0.6</small></th><td class='num'>100.4</td><td class='num'>+60.2</td><td class='num'>+59.3</td><td class='num'>5</td><td class='num'>5</td><td><span class='impact' title='+4.7 title pts from 10% more SV (±0.4)' aria-label='+4.7 title pts from 10% more SV (±0.4)'><i class='on'></i><i class='on'></i><i class='on'></i><i class=''></i><i class=''></i></span></td></tr><tr><th>SHO <small>+5</small></th><td class='num'>0.4</td><td class='num'>+2.1</td><td class='num'>+1.6</td><td class='num'>3</td><td class='num'>2</td><td><span class='impact' title='+0.1 title pts from 10% more SHO (±0.1)' aria-label='+0.1 title pts from 10% more SHO (±0.1)'><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></span></td></tr><tr class='tot'><th>Total</th><td></td><td class='num'><b>400.7</b></td><td class='num'>370.6</td><td class='num'>1</td><td></td><td></td></tr></tbody></table></div>
+<details class="po"><summary>Playoff schedule (weeks 24–26)</summary>
+<p class="note">Your lineup starts: Round 1 <b>45</b>, Semis <b>44</b>, Final <b>43</b> (league average 47, 42, 45). The top two seeds skip round 1.</p>
+<div class="scroll"><table><thead><tr><th>Player</th><th class="num">R1</th><th class="num">Semis</th><th class="num">Final</th><th class="num">Starts</th><th class="num">Benched</th></tr></thead><tbody><tr><td>Auston Matthews <small>TOR · C</small></td><td class='num hi'>4</td><td class='num hi'>4</td><td class='num '>3</td><td class='num'>11</td><td class='num'></td></tr><tr><td>Seth Jones <small>FLA · D</small></td><td class='num hi'>4</td><td class='num '>3</td><td class='num hi'>4</td><td class='num'>11</td><td class='num'></td></tr><tr><td>Jake Guentzel <small>TBL · LW,RW</small></td><td class='num hi'>4</td><td class='num '>3</td><td class='num '>3</td><td class='num'>10</td><td class='num'></td></tr><tr><td>Ian Moore <small>ANA · D</small></td><td class='num '>3</td><td class='num hi'>4</td><td class='num '>3</td><td class='num'>10</td><td class='num'></td></tr><tr><td>Sebastian Aho <small>CAR · C</small></td><td class='num '>3</td><td class='num '>3</td><td class='num hi'>4</td><td class='num'>10</td><td class='num'></td></tr><tr><td>Will Cuylle <small>NYR · LW,RW</small></td><td class='num hi'>4</td><td class='num '>3</td><td class='num '>3</td><td class='num'>8</td><td class='num'>2</td></tr><tr><td>Tage Thompson <small>BUF · C,RW</small></td><td class='num hi'>4</td><td class='num '>3</td><td class='num '>3</td><td class='num'>10</td><td class='num'></td></tr><tr><td>Juraj Slafkovský <small>MTL · LW,RW</small></td><td class='num '>3</td><td class='num hi'>4</td><td class='num '>3</td><td class='num'>10</td><td class='num'></td></tr><tr><td>Kevin Fiala <small>LAK · LW</small></td><td class='num '>3</td><td class='num '>3</td><td class='num hi'>4</td><td class='num'>6</td><td class='num'>4</td></tr><tr><td>Tim Stützle <small>OTT · C,LW</small></td><td class='num '>3</td><td class='num '>3</td><td class='num '>3</td><td class='num'>9</td><td class='num'></td></tr><tr><td>Morgan Geekie <small>BOS · C,LW,RW</small></td><td class='num '>3</td><td class='num '>3</td><td class='num '>3</td><td class='num'>7</td><td class='num'>2</td></tr><tr><td>Clayton Keller <small>UTA · LW,RW</small></td><td class='num hi'>4</td><td class='num lo'>2</td><td class='num '>3</td><td class='num'>9</td><td class='num'></td></tr><tr><td>Kent Johnson <small>CBJ · LW,RW</small></td><td class='num '>3</td><td class='num '>3</td><td class='num '>3</td><td class='num'>3</td><td class='num'>6</td></tr><tr><td>Filip Hronek <small>VAN · D</small></td><td class='num '>3</td><td class='num '>3</td><td class='num '>3</td><td class='num'>9</td><td class='num'></td></tr><tr><td>Charlie McAvoy <small>BOS · D</small></td><td class='num '>3</td><td class='num '>3</td><td class='num '>3</td><td class='num'>9</td><td class='num'></td></tr><tr><td>Pyotr Kochetkov <small>CAR · G</small></td><td class='num '>3</td><td class='num '>3</td><td class='num hi'>4</td><td class='num'>10</td><td class='num'></td></tr><tr><td>Juuse Saros <small>NSH · G</small></td><td class='num '>3</td><td class='num '>3</td><td class='num '>3</td><td class='num'>9</td><td class='num'></td></tr></tbody></table></div>
+<p class="note">Games each player's NHL team plays in each playoff week. <b>Bold</b> = 4 or more games, faded = 2 or fewer. In a points league games played are most of the battle: a 4-game week is worth about a third more than a 3-game week.</p></details>
+<p class="note">Count and Pts / wk = your projected weekly average for the rest of the regular season with today's roster plan. League avg = the other teams' average points per week from that stat. Proj. rank and Season rank = where your points from that stat rank among the 12 teams (projected, and on Yahoo so far). Impact = how much 10% more of that stat (10% fewer goals against) for the rest of the season would lift your title odds, scaled so the biggest is five bars; no bars means it can't be told apart from zero. Hover or tap for the number.</p></section>
+
+<section><h2>League</h2>
+<div class="scroll"><table class="lg"><thead><tr><th>#</th><th>Team</th><th class="num">Proj wins<br><small>80% range</small></th><th class="num">Playoffs</th><th class="num">1st</th><th class="num">Title</th><th class="num">Fair odds</th></tr></thead><tbody><tr data-tid="3" class-line=""><td class="num">1</td><td>Hellebuyck My Bussi<br><small>6-3-0 · 3488 pts</small></td>
+<td class="num">16<br><small>13–18</small></td><td class="num">99%</td>
+<td class="num">54%</td><td class="num">43.4%</td><td class="num"><small>+131</small></td></tr><tr class='me' data-tid="8" class-line=""><td class="num">2</td><td>LEAFS CUCK GIMP<br><small>5-4-0 · 3302 pts</small></td>
+<td class="num">15<br><small>12–17</small></td><td class="num">96%</td>
+<td class="num">29%</td><td class="num">19.9%</td><td class="num"><small>+402</small></td></tr><tr data-tid="6" class-line=""><td class="num">3</td><td>Mor Titz Seider<br><small>5-4-0 · 3088 pts</small></td>
+<td class="num">13<br><small>10–15</small></td><td class="num">75%</td>
+<td class="num">4%</td><td class="num">8.8%</td><td class="num"><small>+1035</small></td></tr><tr data-tid="7" class-line=""><td class="num">4</td><td>Lady Boys Tuch<br><small>7-2-0 · 3132 pts</small></td>
+<td class="num">13<br><small>11–16</small></td><td class="num">71%</td>
+<td class="num">5%</td><td class="num">5.5%</td><td class="num"><small>+1705</small></td></tr><tr data-tid="9" class-line=""><td class="num">5</td><td>Quinn Ladens<br><small>5-4-0 · 3156 pts</small></td>
+<td class="num">12<br><small>10–15</small></td><td class="num">63%</td>
+<td class="num">3%</td><td class="num">8.0%</td><td class="num"><small>+1153</small></td></tr><tr data-tid="5" class-line=" cut"><td class="num">6</td><td>Back 2 Oskar<br><small>5-4-0 · 3085 pts</small></td>
+<td class="num">12<br><small>9–14</small></td><td class="num">58%</td>
+<td class="num">2%</td><td class="num">4.8%</td><td class="num"><small>+2001</small></td></tr><tr data-tid="10" class-line=""><td class="num">7</td><td>TBD<br><small>4-5-0 · 3136 pts</small></td>
+<td class="num">12<br><small>9–14</small></td><td class="num">52%</td>
+<td class="num">1%</td><td class="num">1.6%</td><td class="num"><small>+6035</small></td></tr><tr data-tid="12" class-line=""><td class="num">8</td><td>Fraser McLaren<br><small>5-4-0 · 3086 pts</small></td>
+<td class="num">11<br><small>9–14</small></td><td class="num">40%</td>
+<td class="num">1%</td><td class="num">4.4%</td><td class="num"><small>+2183</small></td></tr><tr data-tid="11" class-line=""><td class="num">9</td><td>Beckett Sendacock 🍆<br><small>3-6-0 · 3110 pts</small></td>
+<td class="num">10<br><small>8–13</small></td><td class="num">25%</td>
+<td class="num">0%</td><td class="num">1.6%</td><td class="num"><small>+6310</small></td></tr><tr data-tid="1" class-line=""><td class="num">10</td><td>The Commish<br><small>5-4-0 · 3029 pts</small></td>
+<td class="num">10<br><small>7–12</small></td><td class="num">17%</td>
+<td class="num">0%</td><td class="num">1.6%</td><td class="num"><small>+6035</small></td></tr><tr data-tid="4" class-line=""><td class="num">11</td><td>mo<br><small>2-7-0 · 2805 pts</small></td>
+<td class="num">8<br><small>6–11</small></td><td class="num">4%</td>
+<td class="num">0%</td><td class="num">0.4%</td><td class="num"><small>+26216</small></td></tr><tr data-tid="2" class-line=""><td class="num">12</td><td>river of shit<br><small>2-7-0 · 2804 pts</small></td>
+<td class="num">6<br><small>4–9</small></td><td class="num">0%</td>
+<td class="num">0%</td><td class="num">0.0%</td><td class="num"><small>+499900</small></td></tr></tbody></table></div>
+<p class="note">10,000 simulated seasons. Record and points for are Yahoo's, finished weeks only. Dashed line = playoff cut (6 teams; ties in wins go to points for). Fair odds are American, no bookmaker margin.</p></section>
+
+<section><h2>Trade checks</h2><p class='note'>No trades checked yet.</p>
+<p class="note">To check a trade: GitHub app → mbzrgh-ui/fantasy-hockey → Actions → <b>trade</b> → Run workflow, pick league <b>papi</b>, then enter who you give and who you get (names, comma-separated). It runs both teams through the same simulated seasons and adds the result here in a few minutes. Or just ask Claude.</p></section>
+
+<section><h2>Track record</h2><p class='note'>No completed weeks scored yet. Each Monday's prediction for every matchup is logged and scored against the final points once the week ends.</p></section>
+
+<section><h2>How this works</h2>
+<p>Scoring: G +6, A +4, PPP +2, SHP +2, SOG +0.9, HIT +0.5, BLK +1, W +4, GA -3, SV +0.6, SHO +5. Each player's per-game rate blends the Left Wing Lock rest-of-season projection with his actual NHL rate, trusting actual play faster for shots, hits and blocks than for goals and points. Goals are shots × shooting %, with shooting % pulled toward the projection. Goalies blend save % by shots faced; a start is worth about +9 pts on average here, so the model starts every goalie who gets the net.</p>
+<p>The rest of the season is simulated game by game on the real NHL schedule: daily lineups within your slots (C, LW, RW, D, Util, two G), one starting goalie per NHL game shared across the league, reported injury return dates (ESPN) with defaults when none is reported. The higher weekly total wins; standings go by wins with points for as the tiebreak, then a reseeded 6-team playoff where the top two seeds skip round 1. This week's Yahoo totals are locked in. Rosters follow Yahoo's limits (17 active, IR players need a drop to return).</p>
+<p><a href="methodology.html">Full methodology and assumptions</a></p>
+<p class="note">Sources: Yahoo Fantasy API (snapshot_2026-12-05.json), NHL stats API (fetched Sat Dec 5, 2026 · 8:14 AM ET), Left Wing Lock ROS (lwl_2026-11-28.xlsx), ESPN injuries, Daily Faceoff starters. Players not matched to NHL data: none.</p></section>
+</div>
+<script>const D={"ranks": {"dates": ["2026-12-05"], "n": 12, "cats": {"Total": [2], "Skaters": [3], "Goalies": [2]}, "moves": []}, "cats": ["Total", "Skaters", "Goalies"], "sk": 3};
+(function(){
+ // ---- category rank chart: my season-total rank (1 = best) in each category by day, my moves marked on the time axis
+ const R=D.ranks, CATS=D.cats, el=document.getElementById('ranks'); if(!el) return;
+ if(!R||!R.dates.length){el.textContent='No season totals captured yet.'; return;}
+ const SK=D.sk||6, N=R.n||16, NS='http://www.w3.org/2000/svg';
+ const col=i=>'var(--c'+((i%SK)+1)+')', dash=i=>i>=SK?'5 4':'';
+ const dates=R.dates.map(d=>new Date(d+'T12:00:00')), n=dates.length;
+ const mv={}; (R.moves||[]).forEach(x=>{mv[x.date]=(mv[x.date]?mv[x.date]+'; ':'')+x.text;});
+ const fmt=d=>d.toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+ const mk=(t,c,txt)=>{const x=document.createElement(t); if(c) x.className=c; if(txt!=null) x.textContent=txt; return x;};
+ const key=(i,w)=>`<svg width="${w||16}" height="8" aria-hidden="true"><line x1="1" x2="${(w||16)-1}" y1="4" y2="4" stroke="${col(i)}" stroke-width="2" stroke-linecap="round"${dash(i)?` stroke-dasharray="${i>=SK?'4 3':''}"`:''}/></svg>`;
+ let sel=null;
+ const chips=mk('div','chips'); chips.setAttribute('role','group'); chips.setAttribute('aria-label','Pick out a category');
+ CATS.forEach((c,i)=>{
+  if(D.groups&&D.groups[i]) chips.appendChild(mk('span','grp',D.groups[i]));
+  
+  const b=mk('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.innerHTML=key(i); b.appendChild(document.createTextNode(c));
+  b.addEventListener('click',()=>{sel=sel===c?null:c; chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===sel))); draw();});
+  chips.appendChild(b);
+ });
+ const box=mk('div'); box.style.position='relative'; el.appendChild(chips); el.appendChild(box);
+ function draw(){
+  const W=Math.max(280,Math.min(el.clientWidth||600,840)), h=250, m={l:28,r:sel?52:16,t:10,b:44};
+  const x0=+dates[0], x1=+dates[n-1];
+  const X=t=>m.l+(n>1?(t-x0)/(x1-x0):0.5)*(W-m.l-m.r), Y=r=>m.t+(r-1)/(N-1)*(h-m.t-m.b);
+  const off=i=>(i-4)*1.2;  // tied ranks would sit on one line: nudge each series a pixel apart
+  let s=`<svg width="${W}" height="${h}" role="img" aria-label="Your rank in season fantasy points by day, 1 is best">`;
+  [1,4,8,12,16].filter(v=>v<=N).forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${v}</text>`;});
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${h-m.b}" y2="${h-m.b}" stroke="var(--axis)" stroke-width="1"/>`;
+  const order=CATS.map((c,i)=>i).sort((a,b)=>(CATS[a]===sel)-(CATS[b]===sel));
+  order.forEach(i=>{const c=CATS[i], on=!sel||sel===c, w=sel===c?3:2, op=on?1:0.14;
+   const pts=R.cats[c].map((r,j)=>r==null?null:[X(+dates[j]),Y(r)+off(i)]);
+   let seg=[]; const flush=()=>{if(seg.length>1) s+=`<polyline points="${seg.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col(i)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"${dash(i)?` stroke-dasharray="${dash(i)}"`:''}/>`; seg=[];};
+   pts.forEach(p=>{if(p) seg.push(p); else flush();}); flush();
+   const L=pts.map((p,j)=>[p,j]).filter(x=>x[0]).pop();
+   if(L&&(on||n===1)) s+=`<circle cx="${L[0][0]}" cy="${L[0][1]}" r="${sel===c?4.5:3}" fill="${col(i)}" stroke="var(--surface-1)" stroke-width="2" opacity="${op}"/>`;
+   if(L&&sel===c) s+=`<text x="${L[0][0]+8}" y="${L[0][1]+4}" font-size="12" font-weight="600" fill="var(--text-primary)">${R.cats[c][L[1]]}</text><text x="${L[0][0]+8}" y="${L[0][1]+17}" font-size="11" fill="var(--text-secondary)">${c}</text>`;
+  });
+  Object.keys(mv).forEach(d=>{const x=X(+new Date(d+'T12:00:00')), y=h-m.b+6; s+=`<path d="M${x} ${y} l5 8 h-10 z" fill="var(--text-secondary)"/>`;});
+  const step=Math.max(1,Math.ceil(n/Math.max(1,Math.floor((W-m.l-m.r)/56))));
+  dates.forEach((d,i)=>{if((n-1-i)%step) return; const x=X(+d), a=i===0&&n>1?'start':(i===n-1&&n>1?'end':'middle');
+   s+=`<text x="${x}" y="${h-6}" font-size="11" fill="var(--muted)" text-anchor="${a}">${fmt(d)}</text>`;});
+  s+=`<line id="xh" x1="0" x2="0" y1="${m.t}" y2="${h-m.b}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/><rect x="${Math.max(0,m.l-12)}" y="0" width="${W-m.l-m.r+24}" height="${h}" fill="transparent" id="hit"/></svg>`;
+  box.innerHTML=s; const tip=mk('div','tip'); tip.hidden=true; box.appendChild(tip);
+  const hit=box.querySelector('#hit'), xh=box.querySelector('#xh');
+  function show(ev){const r=box.querySelector('svg').getBoundingClientRect(); const px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+   let bi=0,bd=1e9; dates.forEach((t,i)=>{const d=Math.abs(X(+t)-px); if(d<bd){bd=d;bi=i}});
+   const xx=X(+dates[bi]); xh.setAttribute('x1',xx); xh.setAttribute('x2',xx); xh.setAttribute('visibility','visible');
+   tip.replaceChildren(mk('b',null,fmt(dates[bi])));
+   const g=mk('div','grid');
+   CATS.forEach((c,i)=>{const row=mk('div','row'); const k=mk('span'); k.innerHTML=key(i,14); row.appendChild(k); row.appendChild(mk('b',null,R.cats[c][bi]==null?'–':String(R.cats[c][bi]))); row.appendChild(mk('span',null,c)); g.appendChild(row);});
+   tip.appendChild(g);
+   const mt=mv[R.dates[bi]]; if(mt) tip.appendChild(mk('div','mv','Your moves: '+mt));
+   tip.hidden=false; tip.style.left=Math.max(0,Math.min(xx+10,W-200))+'px'; tip.style.top='8px';}
+  hit.addEventListener('mousemove',show); hit.addEventListener('touchstart',show,{passive:true});
+  hit.addEventListener('mouseleave',()=>{tip.hidden=true; xh.setAttribute('visibility','hidden')});
+ }
+ draw(); let rt; window.addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(draw,150);});
+})();
+
+(function(){
+ const REPO='mbzrgh-ui/fantasy-hockey', WF='model.yml', KEY='fh_token';
+ const btn=document.getElementById('refresh'), box=document.getElementById('rf');
+ if(!btn||!box) return;
+ const get=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}};
+ const put=v=>{try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}};
+ const gm=document.querySelector('meta[name=fh-gen]'), gen=gm?gm.content:'';
+ const msg=h=>{box.hidden=false;box.innerHTML=h;};
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ function setup(err){
+  msg((err?'<p class="warn">'+err+'</p>':'')+'<p><b>One-time setup.</b> Refresh reruns the model on GitHub (new NHL stats, injuries and Daily Faceoff goalies; Yahoo stays as of the morning capture). It needs a GitHub token that can only run this repo\'s workflows: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create a fine-grained token</a>, choose <i>Only select repositories</i> → <b>fantasy-hockey</b>, and under Permissions set <b>Actions: Read and write</b>. Paste it below. It\'s stored only in this browser.</p><input id="rft" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub token"><br><button id="rfs" type="button">Save and refresh</button>');
+  box.querySelector('#rfs').onclick=()=>{const v=box.querySelector('#rft').value.trim(); if(v){put(v); go();}};
+ }
+ const api=(path,opt)=>fetch('https://api.github.com/repos/'+REPO+path,Object.assign({},opt||{},{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+get(),'X-GitHub-Api-Version':'2022-11-28'}}));
+ async function go(){
+  if(!get()) return setup();
+  btn.disabled=true; const t0=Date.now();
+  const tick=s=>msg('<p>'+s+' <small>'+Math.round((Date.now()-t0)/1000)+'s</small></p>');
+  tick('Starting a refresh…');
+  const r=await api('/actions/workflows/'+WF+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})}).catch(()=>null);
+  if(!r){btn.disabled=false; return msg('<p class="warn">Couldn’t reach GitHub. Check your connection and try again.</p>');}
+  if(r.status===401||r.status===403||r.status===404){btn.disabled=false; put(''); return setup('GitHub refused the token ('+r.status+'). Create a new one with Actions: Read and write on fantasy-hockey.');}
+  if(r.status!==204){btn.disabled=false; return msg('<p class="warn">GitHub answered '+r.status+'. Try again in a minute.</p>');}
+  let run=null;
+  for(let i=0;i<90;i++){
+   await sleep(10000);
+   const j=await api('/actions/workflows/'+WF+'/runs?event=workflow_dispatch&per_page=1').then(x=>x.json()).catch(()=>null);
+   const x=j&&j.workflow_runs&&j.workflow_runs[0];
+   if(x&&new Date(x.created_at).getTime()>t0-60000){run=x; if(x.status==='completed') break; tick('Fetching new NHL data and rerunning the model…');}
+   else tick('Waiting for GitHub to start the run…');
+  }
+  if(!run||run.status!=='completed'){btn.disabled=false; return msg('<p class="warn">The run is taking longer than usual. Reload this page in a few minutes.</p>');}
+  if(run.conclusion!=='success'){btn.disabled=false; return msg('<p class="warn">The run didn’t finish ('+run.conclusion+'). <a href="'+run.html_url+'" target="_blank" rel="noopener">Details on GitHub</a>.</p>');}
+  for(let i=0;i<40;i++){
+   tick('Publishing the updated page…');
+   const h=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(x=>x.text()).catch(()=>'');
+   const m=h.match(/name="fh-gen" content="([^"]+)"/);
+   if(m&&m[1]!==gen){location.replace(location.pathname+'?t='+Date.now()); return;}
+   await sleep(8000);
+  }
+  btn.disabled=false; msg('<p class="warn">The model ran but the new page hasn’t appeared yet. Reload in a minute.</p>');
+ }
+ btn.addEventListener('click',go);
+})();
+</script></body></html>
